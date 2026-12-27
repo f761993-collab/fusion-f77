@@ -8,6 +8,9 @@ import { motion, AnimatePresence } from 'motion/react';
 import { loadInitialState, saveStateToLocalStorage, DEFAULT_STATE, INITIAL_EMPTY_TAFAWWUQ, INITIAL_EMPTY_PERSONAL } from './defaultState';
 import { AppState } from './types';
 import { applyBankAutoRules, dateStr } from './utils';
+import { Capacitor } from '@capacitor/core';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import { Badge } from './components/CommonUI';
 import { HomeTab } from './components/HomeTab';
 import { FinanceTab } from './components/FinanceTab';
@@ -200,13 +203,25 @@ export default function App() {
     return { version: 5, date: new Date().toISOString(), ...exportState };
   };
 
+  // داخل تطبيق أندرويد: نكتب الملف في ذاكرة التطبيق ثم نفتح قائمة المشاركة (حفظ في Drive/واتساب/الملفات)
+  const saveBackupNative = async (name: string, content: string) => {
+    const res = await Filesystem.writeFile({ path: name, data: content, directory: Directory.Cache, encoding: Encoding.UTF8 });
+    await Share.share({ title: 'F7 Fusion — نسخة احتياطية', url: res.uri, dialogTitle: 'حفظ النسخة الاحتياطية' });
+  };
+
   const downloadBackup = (s: AppState, prefix = 'f7fusion-backup') => {
+    const name = `${prefix}-${dateStr(new Date())}.json`;
     // Use minified JSON without line breaks to keep file size tiny
-    const blob = new Blob([JSON.stringify(buildBackupBundle(s))], { type: 'application/json' });
+    const json = JSON.stringify(buildBackupBundle(s));
+    if (Capacitor.isNativePlatform()) {
+      saveBackupNative(name, json).catch(() => triggerToast('⚠️ تعذّر حفظ النسخة الاحتياطية'));
+      return;
+    }
+    const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${prefix}-${dateStr(new Date())}.json`;
+    a.download = name;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -221,6 +236,12 @@ export default function App() {
 
   const handleShare = async () => {
     try {
+      if (Capacitor.isNativePlatform()) {
+        await saveBackupNative(`f7fusion-backup-${dateStr(new Date())}.json`, JSON.stringify(buildBackupBundle(state)));
+        markBackupDone();
+        triggerToast('📤 تمت مشاركة النسخة الاحتياطية');
+        return;
+      }
       const file = new File(
         [JSON.stringify(buildBackupBundle(state))],
         `f7fusion-backup-${dateStr(new Date())}.json`,
