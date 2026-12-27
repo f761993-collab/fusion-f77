@@ -1,0 +1,531 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Ultra Modern Luxury Dark Theme */
+  --bg: #060913; 
+  --bg2: #0c1122;
+  --bg-modal: #11182c;
+  --sur: rgba(17, 24, 44, 0.6);
+  --sur2: rgba(255, 255, 255, 0.05);
+  --brd: rgba(255, 255, 255, 0.08);
+  --acc: #e2b646; /* Polished Luxury Gold */
+  --acc2: #fef08a; /* Soft Cream Gold */
+  --grn: #10b981; /* Emerald */
+  --blu: #3b82f6; /* Electric Blue */
+  --red: #f43f5e; /* Rose Red */
+  --pur: #8b5cf6; /* Indigo Violet */
+  --txt: #f8fafc;
+  --mut: #64748b;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 16px 48px -12px rgba(0, 0, 0, 0.5);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+body.light,
+body.theme-light {
+  /* High contrast light mode - Warm Linen */
+  --bg: #f3f4f6;
+  --bg2: #e5e7eb;
+  --bg-modal: #ffffff;
+  --sur: #ffffff;
+  --sur2: #f0ede6;
+  --brd: rgba(0, 0, 0, 0.15);
+  --acc: #8c6a2d;
+  --acc2: #c6a052;
+  --txt: #111827;
+  --mut: #4b5563;
+  --grn: #15803d;
+  --blu: #1d4ed8;
+  --red: #b91c1c;
+  --pur: #6b21a8;
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.12);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+body.theme-light-pure {
+  /* Classic Snow Pure White Light */
+  --bg: #f8fafc;
+  --bg2: #f1f5f9;
+  --bg-modal: #ffffff;
+  --sur: #ffffff;
+  --sur2: #e2e8f0;
+  --brd: rgba(15, 23, 42, 0.12);
+  --acc: #2563eb;
+  --acc2: #60a5fa;
+  --txt: #0f172a;
+  --mut: #475569;
+  --grn: #16a34a;
+  --blu: #2563eb;
+  --red: #dc2626;
+  --pur: #9333ea;
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 16px 40px -8px rgba(15, 23, 42, 0.12);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+body.theme-light-solar {
+  /* Solar Amber Gold Light */
+  --bg: #fefce8;
+  --bg2: #fef08a;
+  --bg-modal: #ffffff;
+  --sur: #ffffff;
+  --sur2: #fef3c7;
+  --brd: rgba(180, 83, 9, 0.18);
+  --acc: #d97706;
+  --acc2: #f59e0b;
+  --txt: #451a03;
+  --mut: #78350f;
+  --grn: #15803d;
+  --blu: #1d4ed8;
+  --red: #b91c1c;
+  --pur: #7e22ce;
+  --shadow-sm: 0 4px 16px rgba(180, 83, 9, 0.08);
+  --shadow-lg: 0 16px 40px -8px rgba(180, 83, 9, 0.15);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+body.theme-light-mint {
+  /* Cool Mint Green Light */
+  --bg: #f0fdf4;
+  --bg2: #dcfce7;
+  --bg-modal: #ffffff;
+  --sur: #ffffff;
+  --sur2: #bbf7d0;
+  --brd: rgba(22, 101, 52, 0.15);
+  --acc: #16a34a;
+  --acc2: #4ade80;
+  --txt: #052e16;
+  --mut: #166534;
+  --grn: #15803d;
+  --blu: #1d4ed8;
+  --red: #b91c1c;
+  --pur: #7e22ce;
+  --shadow-sm: 0 4px 16px rgba(22, 101, 52, 0.08);
+  --shadow-lg: 0 16px 40px -8px rgba(22, 101, 52, 0.12);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+body.theme-ocean {
+  /* Ocean/Turquoise - Inspired by Elisabeth learning progress bottom-left/top-right screens */
+  --bg: #071512; /* Deep Sea Trench */
+  --bg2: #0e2420; /* Shallow Reef Dark */
+  --bg-modal: #13322d;
+  --sur: rgba(19, 50, 45, 0.5);
+  --sur2: rgba(45, 212, 191, 0.08);
+  --brd: rgba(45, 212, 191, 0.15);
+  --acc: #14b8a6; /* Vivid Turquoise */
+  --acc2: #99f6e4; /* Mint Foam */
+  --grn: #10b981;
+  --blu: #0ea5e9;
+  --red: #f43f5e;
+  --pur: #a855f7;
+  --txt: #f0fdfa;
+  --mut: #6b7280;
+  --shadow-sm: 0 4px 12px rgba(7, 21, 18, 0.15);
+  --shadow-lg: 0 20px 40px -10px rgba(7, 21, 18, 0.4);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+body.theme-forest {
+  /* Clay & Forest / Orange - Inspired by Jacob's Orange visual */
+  --bg: #120e0b; /* Espresso */
+  --bg2: #1e1713; /* Dark Cocoa */
+  --bg-modal: #281f1a;
+  --sur: rgba(40, 31, 26, 0.6);
+  --sur2: rgba(249, 115, 22, 0.06);
+  --brd: rgba(249, 115, 22, 0.15);
+  --acc: #ea580c; /* Vivid Terracotta Orange */
+  --acc2: #ffedd5; /* Cream Peach */
+  --grn: #16a34a;
+  --blu: #2563eb;
+  --red: #dc2626;
+  --pur: #7c3aed;
+  --txt: #fffbf7;
+  --mut: #8b5cf6;
+  --shadow-sm: 0 4px 12px rgba(18, 14, 11, 0.2);
+  --shadow-lg: 0 20px 40px -10px rgba(18, 14, 11, 0.5);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+body.theme-sunset {
+  /* Velvet Fig / Plum Sunset */
+  --bg: #150910; /* Dark Fig */
+  --bg2: #240f1c; /* Wild Orchid */
+  --bg-modal: #2e1424;
+  --sur: rgba(46, 20, 36, 0.5);
+  --sur2: rgba(236, 72, 153, 0.08);
+  --brd: rgba(236, 72, 153, 0.15);
+  --acc: #db2777; /* Deep Hot Pink */
+  --acc2: #fbcfe8; /* Velvet Orchid Rose */
+  --grn: #059669;
+  --blu: #3b82f6;
+  --red: #e11d48;
+  --pur: #9333ea;
+  --txt: #fff1f2;
+  --mut: #9ca3af;
+  --shadow-sm: 0 4px 12px rgba(21, 9, 16, 0.2);
+  --shadow-lg: 0 20px 40px -10px rgba(21, 9, 16, 0.5);
+  --radius-card: 32px;
+  --radius-btn: 20px;
+}
+
+/* Base resets & styling */
+html {
+  font-size: 15.5px;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, var(--bg2) 0%, var(--bg) 100%);
+  background-attachment: fixed;
+  color: var(--txt);
+  font-family: 'Cairo', 'Outfit', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom visual cards redesigned with soft back-glowing luxury geometry, strictly adhering to no-side-tab-borders constraint */
+.learning-card {
+  border-radius: 28px;
+  background: linear-gradient(145deg, var(--sur), rgba(0, 0, 0, 0.15));
+  border: 2px solid var(--brd);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+body.light .learning-card,
+body[class*="theme-light"] .learning-card {
+  background: #ffffff !important;
+  border: 2px solid rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+
+body.light .learning-card:hover,
+body[class*="theme-light"] .learning-card:hover {
+  background: #ffffff !important;
+  border-color: var(--acc) !important;
+  box-shadow: 0 8px 30px rgba(140, 106, 45, 0.18) !important;
+}
+
+/* Light mode support for sub-containers inside cards */
+body.light .bg-white\/5,
+body[class*="theme-light"] .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light .bg-white\/10,
+body[class*="theme-light"] .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+body.light .border-\[var\(--brd\)\]\/5,
+body.light .border-\[var\(--brd\)\]\/10,
+body.light .border-\[var\(--brd\)\]\/15,
+body.light .border-\[var\(--brd\)\]\/20,
+body[class*="theme-light"] .border-\[var\(--brd\)\]\/5,
+body[class*="theme-light"] .border-\[var\(--brd\)\]\/10,
+body[class*="theme-light"] .border-\[var\(--brd\)\]\/15,
+body[class*="theme-light"] .border-\[var\(--brd\)\]\/20 {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.learning-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--acc);
+  box-shadow: var(--shadow-lg), 0 10px 30px rgba(226, 182, 70, 0.04);
+  background: linear-gradient(145deg, var(--sur), rgba(226, 182, 70, 0.03));
+}
+
+/* Beautiful Vertical Stacked Contiguous Tabs (تبويبات متلاصقة وفوق بعضها البعض) */
+.stacked-tabs-vertical {
+  display: flex;
+  flex-direction: column;
+  background: var(--sur2);
+  border: 2px solid var(--brd);
+  border-radius: 28px;
+  overflow: hidden;
+  gap: 0; /* Zero gaps: contiguous/touching! */
+  box-shadow: var(--shadow-sm);
+}
+
+.stacked-tabs-vertical .tab-btn-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--mut);
+  background: transparent;
+  border-bottom: 1px solid var(--brd);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+  text-align: right;
+  width: 100%;
+}
+
+.stacked-tabs-vertical .tab-btn-item:last-child {
+  border-bottom: none;
+}
+
+.stacked-tabs-vertical .tab-btn-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--txt);
+}
+
+.stacked-tabs-vertical .tab-btn-item.active {
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+  color: var(--bg);
+  border-bottom-color: transparent;
+  font-weight: 950;
+  box-shadow: 0 4px 15px rgba(226, 182, 70, 0.25);
+  transform: scale(1.02);
+  z-index: 10;
+  border-radius: 20px;
+  margin: 4px;
+  width: calc(100% - 8px);
+}
+
+/* Horizontal Contiguous Tab Bar */
+.horizontal-contiguous-bar {
+  display: flex;
+  background: var(--sur2);
+  border: 2px solid var(--brd);
+  border-radius: 24px;
+  overflow: hidden;
+  gap: 0; /* Zero gap makes them contiguous (متلاصقة) */
+  width: 100%;
+}
+
+.horizontal-contiguous-bar .tab-bar-btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.9rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--mut);
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border-left: 1px solid var(--brd);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.horizontal-contiguous-bar .tab-bar-btn:last-child {
+  border-left: none;
+}
+
+.horizontal-contiguous-bar .tab-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--txt);
+}
+
+.horizontal-contiguous-bar .tab-bar-btn.active {
+  background: var(--acc);
+  color: var(--bg);
+  font-weight: 950;
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Complete Redesign of inputs & select controls to look uniform, premium, and fully styled */
+input, select, textarea {
+  background-color: var(--sur2);
+  border: 1px solid var(--brd);
+  color: var(--txt);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+  font-family: 'Cairo', 'Outfit', sans-serif;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+select {
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23e2b646'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.75rem center;
+  background-size: 1rem 1rem;
+  padding-left: 2.25rem !important;
+  padding-right: 0.75rem !important;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+  color-scheme: dark;
+}
+
+[dir="ltr"] select {
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem !important;
+  padding-left: 0.75rem !important;
+}
+
+body.light select,
+body[class*="theme-light"] select,
+.light select,
+.theme-light select {
+  color-scheme: light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'%3E%3C/svg%3E");
+}
+
+select option {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+  font-weight: 700;
+  padding: 8px 12px;
+}
+
+body.light select option,
+body[class*="theme-light"] select option,
+.light select option,
+.theme-light select option {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--acc);
+  background-color: var(--sur);
+  box-shadow: 0 0 0 3px rgba(226, 182, 70, 0.15);
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brd);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--acc);
+}
+
+/* Beautiful dynamic progress bars */
+.custom-progress-bar {
+  background: var(--sur2);
+  border-radius: 99px;
+  height: 12px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--brd);
+  padding: 2px;
+}
+
+.custom-progress-fill {
+  background: linear-gradient(90deg, var(--acc2), var(--acc));
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modern Tab Switcher Buttons (designed for premium visual feedback) */
+.premium-pill-btn {
+  border-radius: var(--radius-btn);
+  padding: 0.75rem 1.5rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Global design tweaks for lists & cards inside tabs */
+.list-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--sur2);
+  border: 1px solid var(--brd);
+  border-radius: 20px;
+  transition: all 0.25s ease;
+}
+
+.list-item-row:hover {
+  transform: scale(1.01) translateX(-2px);
+  border-color: var(--acc);
+  background: var(--sur);
+}
+
+/* Form and container headers */
+.tab-section-header {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--txt);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-right: 4px solid var(--acc);
+  padding-right: 0.75rem;
+}
+
+/* Utility to hide standard scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Global native select and option styling for contrast across all operating systems */
+select {
+  color-scheme: dark;
+  background-color: var(--bg-modal, #11182c);
+  color: var(--txt, #f8fafc);
+}
+
+select option {
+  background-color: #11182c !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  padding: 8px 12px;
+}
+
+body.light select {
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #1c1917;
+}
+
+body.light select option {
+  background-color: #ffffff !important;
+  color: #1c1917 !important;
+}

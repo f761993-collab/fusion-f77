@@ -1,0 +1,6 @@
+{
+  "name": "F7 Fusion",
+  "description": "منصة متكاملة لإدارة المصاريف الشخصية والدروس الخصوصية والبيانات والملاحظات السرية بأمان",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
