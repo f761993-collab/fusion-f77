@@ -291,8 +291,21 @@ export default function App() {
                   (next as any)[k] = data[k];
                 }
               });
-              if (data.tafawwuq) next.tafawwuq = data.tafawwuq;
-              if (data.personal) next.personal = data.personal;
+              // دمج مع القيم الافتراضية حتى لا تنكسر الواجهة إن كانت النسخة قديمة وينقصها بعض الحقول
+              if (data.tafawwuq) {
+                next.tafawwuq = {
+                  ...prev.tafawwuq,
+                  ...data.tafawwuq,
+                  settings: { ...prev.tafawwuq.settings, ...(data.tafawwuq.settings || {}) }
+                };
+              }
+              if (data.personal) {
+                next.personal = {
+                  ...prev.personal,
+                  ...data.personal,
+                  settings: { ...prev.personal.settings, ...(data.personal.settings || {}) }
+                };
+              }
               return next;
             });
             setPersonalUnlocked(false);
