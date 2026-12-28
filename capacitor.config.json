@@ -1,6 +1,6 @@
 {
   "appId": "com.fethallah.f7fusion",
-  "appName": "F7 Fusion",
+  "appName": "F7 Fusion v2",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
